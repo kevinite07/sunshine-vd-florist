@@ -220,7 +220,7 @@ footer{padding:2rem 0 2.6rem;color:var(--muted);text-align:center}
   for(var i=0;i<(innerWidth<700?28:55);i++){var p=make(false);p.y=Math.random()*H;P.push(p)}
   if(!reduce){
     var last=0;addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;var n=Date.now();if(n-last>220&&P.length<120){last=n;P.push(make(true))}});
-    addEventListener('pointerdown',function(){for(var i=0;i<15;i++)P.push(make(true))});
+    addEventListener('pointerdown',function(){for(var i=0;i<7;i++)P.push(make(true))});
     addEventListener('pointerleave',function(){mx=my=-999});
   }
   step();
