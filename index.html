@@ -2,366 +2,236 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sunshine VD Florist | Fresh flowers, bouquets and event styling</title>
 <meta name="google-site-verification" content="Xe9vCKv-LA-kpJLiv71tz7PtyBPeW4m13Qj0tkTz0FI" />
 <meta name="description" content="Sunshine VD Florist designs fresh bouquets, wedding flowers and event styling, with delivery. Order online or by WhatsApp.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌼</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --leaf:#1F3A2E; --leaf-2:#2E5543; --sun:#F6C945; --sun-2:#E9B520;
-  --petal:#F5D9D5; --rose:#D96B7C; --paper:#FBFAF8; --ink:#1B241F; --muted:#5B665F; --line:#E6E4DE;
-  --serif:"Young Serif",Georgia,serif; --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg1:#FFE9D6;--bg2:#FFC9DE;--bg3:#D9C8FF;--ink:#2A1236;--muted:#5E4A6B;
+  --card:rgba(255,255,255,.78);--line:rgba(42,18,54,.14);--btn:#2A1236;--btn-ink:#fff;--sun:#FFC933;
+  --display:"Bagel Fat One",Impact,"Arial Black",sans-serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg1:#1A0B2E;--bg2:#3B0F4F;--bg3:#0F2B4A;--ink:#FFF4E6;--muted:#CDB8E0;
+  --card:rgba(30,12,48,.7);--line:rgba(255,244,230,.18);--btn:#FFC933;--btn-ink:#2A1236;
+}}
+:root[data-theme="dark"]{
+  --bg1:#1A0B2E;--bg2:#3B0F4F;--bg3:#0F2B4A;--ink:#FFF4E6;--muted:#CDB8E0;
+  --card:rgba(30,12,48,.7);--line:rgba(255,244,230,.18);--btn:#FFC933;--btn-ink:#2A1236;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
-img,svg{max-width:100%}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);line-height:1.6;font-size:17px;background:var(--bg1);min-height:100vh;overflow-x:hidden}
+.sky{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3),var(--bg1));background-size:300% 300%;animation:shift 14s ease-in-out infinite}
+.blob{position:fixed;z-index:-2;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen}
+.b1{background:#FF4F9A;left:-12vmax;top:-10vmax;animation:drift1 17s ease-in-out infinite alternate}
+.b2{background:#FFC933;right:-14vmax;top:30vh;animation:drift2 21s ease-in-out infinite alternate}
+.b3{background:#6C5CFF;left:20vw;bottom:-22vmax;animation:drift3 19s ease-in-out infinite alternate}
+@keyframes shift{50%{background-position:100% 100%}}
+@keyframes drift1{to{transform:translate(40vw,30vh) scale(1.3)}}
+@keyframes drift2{to{transform:translate(-45vw,-20vh) scale(.8)}}
+@keyframes drift3{to{transform:translate(30vw,-40vh) scale(1.2)}}
+#petals{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:4px}
-.wrap{width:min(1120px,92%);margin-inline:auto}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
-h2{font-size:clamp(2rem,4vw,2.9rem);margin-bottom:.6rem}
-p.lead{color:var(--muted);max-width:56ch}
-section{padding:clamp(64px,9vw,112px) 0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1100px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02}
+section{padding:clamp(56px,8vw,100px) 0}
 
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(251,250,248,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--serif);font-size:1.25rem}
-.brand svg{width:34px;height:34px}
-nav ul{display:flex;gap:1.8rem;list-style:none;padding:0}
-nav a{text-decoration:none;font-weight:500;font-size:.98rem}
-nav a:hover{color:var(--leaf-2);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--sun-2);text-decoration-thickness:2px}
-.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--leaf);transition:background .2s,color .2s,transform .2s}
-.btn-dark{background:var(--leaf);color:#fff}
-.btn-dark:hover{background:var(--leaf-2)}
-.btn-line{background:transparent;color:var(--leaf)}
-.btn-line:hover{background:var(--leaf);color:#fff}
-.btn-sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
-.btn-sun:hover{background:var(--sun-2);border-color:var(--sun-2)}
-.menu-btn{display:none;background:none;border:0;font:inherit;font-weight:600;padding:.5rem}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{font-family:var(--display);font-size:1.5rem;text-decoration:none}
+.nav ul{display:flex;gap:1.6rem;list-style:none;padding:0}
+.nav a{text-decoration:none;font-weight:500}
+.nav ul a:hover{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:6px}
+.btn{display:inline-block;padding:.9rem 1.6rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--btn);background:var(--btn);color:var(--btn-ink);cursor:pointer;font:inherit;font-weight:700;transition:transform .15s}
+.btn:hover{transform:scale(1.06) rotate(-1.5deg)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
 
-/* hero */
-.hero{background:var(--leaf);color:#fff;position:relative;overflow:hidden;padding:clamp(56px,8vw,96px) 0}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
-.hero h1{font-size:clamp(2.6rem,6.2vw,4.8rem);margin-bottom:1.2rem}
-.hero p{font-size:1.15rem;color:#D5E2DA;max-width:46ch;margin-bottom:2rem}
-.hero .cta{display:flex;gap:.9rem;flex-wrap:wrap}
-.hero .btn-line{color:#fff;border-color:#fff}
-.hero .btn-line:hover{background:#fff;color:var(--leaf)}
-.hero-art{position:relative;aspect-ratio:1;display:grid;place-items:center}
-.sunburst{position:absolute;inset:0;animation:spin 90s linear infinite}
-.bloom{position:relative;width:62%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.25))}
-@keyframes spin{to{transform:rotate(360deg)}}
-.facts{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.2);font-size:.95rem;color:#D5E2DA}
-.facts b{display:block;color:#fff;font-weight:600}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;min-height:72vh}
+.hero h1{font-size:clamp(3rem,9vw,7rem);margin-bottom:1.2rem;text-shadow:3px 3px 0 var(--sun)}
+.hero p{max-width:44ch;font-size:1.2rem;color:var(--muted);margin-bottom:2rem}
+.cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.hero-art{display:grid;place-items:center}
+.hero-art svg{width:min(360px,80%);animation:spin 18s linear infinite,pulse 3s ease-in-out infinite;filter:drop-shadow(0 20px 30px rgba(0,0,0,.3))}
+@keyframes spin{to{rotate:360deg}}
+@keyframes pulse{50%{scale:1.12}}
 
-/* collections */
-.head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.4rem}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card .art{aspect-ratio:1/.9;display:grid;place-items:center;overflow:hidden}
-.card .art svg{width:46%}
-.card .art img{width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block}
-.card .body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
-.card h3{font-size:1.3rem}
-.card p{color:var(--muted);font-size:.95rem}
-.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.9rem}
-.price{font-weight:600}
-.card a.order{font-weight:600;font-size:.92rem;color:var(--leaf);text-underline-offset:4px}
+.marquee{overflow:hidden;white-space:nowrap;background:var(--btn);color:var(--btn-ink);padding:.8rem 0;transform:rotate(-1.5deg);margin:0 -2vw}
+.marquee div{display:inline-block;font-family:var(--display);font-size:1.4rem;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
 
-/* services */
-.services{background:var(--petal)}
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem;margin-top:2.6rem}
-.svc div{border-top:3px solid var(--leaf);padding-top:1.1rem}
-.svc h3{font-size:1.4rem;margin-bottom:.5rem}
-.svc p{color:#4A4F4B}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:.6rem}
+.lead{color:var(--muted);max-width:52ch;margin-bottom:2.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.3rem}
+.card{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s}
+.card:hover{transform:translateY(-8px) rotate(-1deg)}
+.art{aspect-ratio:1/.8;display:grid;place-items:center}
+.art svg{width:48%;transition:rotate .6s}
+.card:hover .art svg{rotate:90deg}
+.body{padding:1.1rem 1.3rem 1.3rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.body h3{font-size:1.35rem}
+.body p{color:var(--muted);font-size:.95rem}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.8rem;font-weight:700}
+.row a{font-size:.92rem;text-underline-offset:4px}
 
-/* about */
-.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-.about .panel{background:var(--sun);border-radius:28px;aspect-ratio:1;display:grid;place-items:center;position:relative}
-.about .panel svg{width:58%}
-.about ul{list-style:none;padding:0;margin-top:1.5rem;display:grid;gap:.8rem}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.about .panel{background:#FFC933;border-radius:32px;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+.about .panel svg{width:58%;animation:spin 30s linear infinite}
+.about .lead{color:var(--ink);font-size:1.25rem;font-weight:500;line-height:1.55;max-width:none;margin-bottom:1.6rem;padding:1.2rem 1.4rem;background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-left:6px solid #FF4F9A;border-radius:18px}
+.about ul{list-style:none;padding:0;display:grid;gap:.8rem}
 .about li{padding-left:1.8rem;position:relative}
-.about li::before{content:"";position:absolute;left:0;top:.55em;width:.8rem;height:.8rem;border-radius:50%;background:var(--sun-2)}
-
-/* how */
-.how{background:#fff;border-block:1px solid var(--line)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.4rem;counter-reset:s}
-.steps li{list-style:none;counter-increment:s;padding:1.5rem;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--leaf);color:#fff;font-weight:600;margin-bottom:1rem}
-.steps h3{font-size:1.25rem;margin-bottom:.4rem}
-.steps p{color:var(--muted);font-size:.97rem}
-
-/* contact */
-.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}
-.info{display:grid;gap:1.2rem;margin-top:1.8rem}
-.info b{display:block}
-.info span,.info a{color:var(--muted)}
-form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(1.4rem,3vw,2.2rem);display:grid;gap:1rem}
+.about li::before{content:"";position:absolute;left:0;top:.55em;width:.8rem;height:.8rem;border-radius:50%;background:#FF4F9A}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem}
+form{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:24px;padding:1.8rem;display:grid;gap:1rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-label{font-weight:600;font-size:.92rem;display:grid;gap:.35rem}
-input,select,textarea{font:inherit;padding:.8rem .9rem;border:1.5px solid #CFCDC6;border-radius:10px;background:var(--paper);color:var(--ink);width:100%}
-textarea{min-height:120px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:3px solid var(--sun);border-color:var(--leaf)}
-.note{font-size:.88rem;color:var(--muted)}
+label{font-weight:700;font-size:.92rem;display:grid;gap:.35rem}
+input,select,textarea{font:inherit;padding:.75rem .9rem;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);width:100%}
+select option{color:#2A1236}
+textarea{min-height:100px;resize:vertical}
+.info p{margin-bottom:.8rem;color:var(--muted)}
+footer{padding:2rem 0 2.6rem;color:var(--muted);text-align:center}
 
-footer{background:var(--leaf);color:#D5E2DA;padding:2.6rem 0;font-size:.95rem}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
-footer a{color:#fff}
-
-@media (max-width:860px){
-  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr;gap:2.4rem}
-  .hero-art{max-width:380px;margin-inline:auto;order:-1}
-  .svc,.steps{grid-template-columns:1fr}
-  .menu-btn{display:block}
-  nav{position:absolute;top:72px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);display:none;padding:1rem 4%}
-  nav.open{display:block}
-  nav ul{flex-direction:column;gap:1rem}
-  .nav>.btn{display:none}
+@media (max-width:820px){
+  .hero,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .hero-art{order:-1}
+  .nav ul{display:none}
   .two{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.sunburst{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="sky"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
 
-<!-- Reusable flower graphic -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="flower" viewBox="0 0 100 100">
-      <g fill="var(--p,#F6C945)">
-        <ellipse cx="50" cy="22" rx="12" ry="20"/>
-        <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(45 50 50)"/>
-        <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(90 50 50)"/>
-        <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(135 50 50)"/>
-        <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(180 50 50)"/>
-        <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(225 50 50)"/>
-        <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(270 50 50)"/>
-        <ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(315 50 50)"/>
-      </g>
-      <circle cx="50" cy="50" r="13" fill="var(--c,#1F3A2E)"/>
-    </symbol>
-  </defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="f" viewBox="0 0 100 100"><g fill="var(--p,#FFC933)">
+<ellipse cx="50" cy="22" rx="12" ry="20"/><ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(45 50 50)"/>
+<ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(90 50 50)"/><ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(135 50 50)"/>
+<ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(180 50 50)"/><ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(225 50 50)"/>
+<ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(270 50 50)"/><ellipse cx="50" cy="22" rx="12" ry="20" transform="rotate(315 50 50)"/></g>
+<circle cx="50" cy="50" r="13" fill="var(--c,#2A1236)"/></symbol></defs></svg>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Sunshine VD Florist home">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#flower"/></svg>
-      Sunshine VD Florist
-    </a>
-    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Main">
-      <ul>
-        <li><a href="#flowers">Flowers</a></li>
-        <li><a href="#services">Weddings &amp; events</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#order">How to order</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-dark" href="#contact">Order flowers</a>
+<div class="wrap">
+  <div class="nav">
+    <a class="brand" href="#top">Sunshine VD Florist</a>
+    <nav aria-label="Main"><ul><li><a href="#flowers">Flowers</a></li><li><a href="#about">About</a></li><li><a href="#order">Order</a></li></ul></nav>
+    <a class="btn" href="#order">Order flowers</a>
   </div>
-</header>
+</div>
 
 <main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Flowers picked fresh, arranged by hand, delivered with care.</h1>
-        <p>Sunshine VD Florist designs bouquets, wedding flowers and event styling for the moments that matter. Tell us the occasion and we will do the rest.</p>
-        <div class="cta">
-          <a class="btn btn-sun" href="#flowers">Shop bouquets</a>
-          <a class="btn btn-line" href="#contact">Request a custom order</a>
-        </div>
-        <div class="facts">
-          <span><b>Same-day delivery</b>Order before 2 pm</span>
-          <span><b>Made to order</b>Fresh stems only</span>
-          <span><b>Free card message</b>With every bouquet</span>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg class="sunburst" viewBox="0 0 200 200">
-          <g stroke="#F6C945" stroke-width="3" stroke-linecap="round" opacity=".85">
-          </g>
-        </svg>
-        <svg class="bloom" viewBox="0 0 100 100" style="--p:#F6C945;--c:#1F3A2E"><use href="#flower"/></svg>
-      </div>
+  <div class="wrap hero">
+    <div>
+      <h1>Flowers that make the room go wild.</h1>
+      <p>Hand-tied bouquets, wedding flowers and event styling, made fresh and delivered the same day. Move your mouse over the page and play with the petals.</p>
+      <div class="cta"><a class="btn" href="#flowers">Shop bouquets</a><a class="btn line" href="#order">Custom order</a></div>
     </div>
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 100 100" style="--p:#FF4F9A;--c:#FFC933"><use href="#f"/></svg></div>
   </div>
 
-  <section id="flowers">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <h2>Our flowers</h2>
-          <p class="lead">A few favourites to start with. Prices are a guide, and every arrangement can be made larger, smaller or in your colours.</p>
-        </div>
-        <a class="btn btn-line" href="#contact">Ask for something else</a>
-      </div>
-      <div class="grid">
-        <article class="card">
-  <div class="art"><img src="Sunny%20Day%20Bouquet.jpg" alt="Sunny Day Bouquet"></div>
-  <div class="body"><h3>Sunny Day Bouquet</h3><p>Sunflowers, yellow roses and soft greenery.</p>
-    <div class="row"><span class="price">From RM 120</span><a class="order" href="#contact" data-item="Sunny Day Bouquet">Order this</a></div></div>
-</article>
-        <article class="card">
-          <div class="art" style="background:#F5D9D5"><svg viewBox="0 0 100 100" style="--p:#D96B7C;--c:#F6C945" aria-hidden="true"><use href="#flower"/></svg></div>
-          <div class="body"><h3>Rose Romance</h3><p>A dozen long-stem roses, wrapped with ribbon.</p>
-            <div class="row"><span class="price">From RM 180</span><a class="order" href="#contact" data-item="Rose Romance">Order this</a></div></div>
-        </article>
-        <article class="card">
-          <div class="art" style="background:#E3EFE8"><svg viewBox="0 0 100 100" style="--p:#FFFFFF;--c:#F6C945" aria-hidden="true"><use href="#flower"/></svg></div>
-          <div class="body"><h3>White Garden</h3><p>Lilies, white roses and eucalyptus for a calm, clean look.</p>
-            <div class="row"><span class="price">From RM 150</span><a class="order" href="#contact" data-item="White Garden">Order this</a></div></div>
-        </article>
-        <article class="card">
-          <div class="art" style="background:#E9E3F5"><svg viewBox="0 0 100 100" style="--p:#9A7FD1;--c:#F6C945" aria-hidden="true"><use href="#flower"/></svg></div>
-          <div class="body"><h3>Lavender Mix</h3><p>Seasonal purple blooms, ideal for birthdays and thank-yous.</p>
-            <div class="row"><span class="price">From RM 130</span><a class="order" href="#contact" data-item="Lavender Mix">Order this</a></div></div>
-        </article>
-        <article class="card">
-          <div class="art" style="background:#FFE3D3"><svg viewBox="0 0 100 100" style="--p:#F28A4B;--c:#1F3A2E" aria-hidden="true"><use href="#flower"/></svg></div>
-          <div class="body"><h3>Graduation Bouquet</h3><p>Bright, cheerful stems to celebrate a big achievement.</p>
-            <div class="row"><span class="price">From RM 110</span><a class="order" href="#contact" data-item="Graduation Bouquet">Order this</a></div></div>
-        </article>
-        <article class="card">
-          <div class="art" style="background:#DCEBE3"><svg viewBox="0 0 100 100" style="--p:#2E5543;--c:#F6C945" aria-hidden="true"><use href="#flower"/></svg></div>
-          <div class="body"><h3>Flower Box</h3><p>Compact arrangement in a gift box, easy to send anywhere.</p>
-            <div class="row"><span class="price">From RM 140</span><a class="order" href="#contact" data-item="Flower Box">Order this</a></div></div>
-        </article>
-        <article class="card">
-          <div class="art" style="background:#FBE0EA"><svg viewBox="0 0 100 100" style="--p:#F2A7BF;--c:#F6C945" aria-hidden="true"><use href="#flower"/></svg></div>
-          <div class="body"><h3>Pink Blossom Mix</h3><p>Soft pink roses and spray flowers, perfect for gifts.</p>
-            <div class="row"><span class="price">From RM 160</span><a class="order" href="#contact" data-item="Pink Blossom Mix">Order this</a></div></div>
-        </article>
-        <article class="card">
-          <div class="art" style="background:#FFF1C9"><svg viewBox="0 0 100 100" style="--p:#F6C945;--c:#D96B7C" aria-hidden="true"><use href="#flower"/></svg></div>
-          <div class="body"><h3>Birthday Bouquet</h3><p>A bright mix of seasonal flowers with a card message.</p>
-             <div class="row"><span class="price">From RM 125</span><a class="order" href="#contact" data-item="Birthday Bouquet">Order this</a></div></div>
-</article>
-      </div>
-    </div>
-  </section>
+  <div class="marquee" aria-hidden="true"><div>Fresh stems ✿ Same-day delivery ✿ Free card message ✿ Weddings ✿ Events ✿ Fresh stems ✿ Same-day delivery ✿ Free card message ✿ Weddings ✿ Events ✿&nbsp;</div></div>
 
-  <section class="services" id="services">
-    <div class="wrap">
-      <h2>Weddings, events and corporate flowers</h2>
-      <p class="lead">From a single bridal bouquet to a full venue, we plan the flowers with you and handle setup on the day.</p>
-      <div class="svc">
-        <div><h3>Weddings</h3><p>Bridal and bridesmaid bouquets, aisle and table flowers, and arches. We start with a free consultation.</p></div>
-        <div><h3>Events and parties</h3><p>Centrepieces, stage styling and gift flowers for birthdays, engagements and launches.</p></div>
-        <div><h3>Business accounts</h3><p>Weekly lobby and reception arrangements, with a fixed schedule and one monthly invoice.</p></div>
-      </div>
+  <section id="flowers"><div class="wrap">
+    <h2>Pick your chaos</h2>
+    <p class="lead">Prices are a guide. Every bouquet can be made bigger, smaller or in your colours.</p>
+    <div class="grid">
+      <article class="card"><div class="art" style="background:#FFE27A"><svg viewBox="0 0 100 100" style="--p:#FFC933;--c:#5B3A12" aria-hidden="true"><use href="#f"/></svg></div><div class="body"><h3>Sunny Day</h3><p>Sunflowers, yellow roses and soft greenery.</p><div class="row"><span>From RM 120</span><a href="#order" data-item="Sunny Day">Order this</a></div></div></article>
+      <article class="card"><div class="art" style="background:#FFB3C7"><svg viewBox="0 0 100 100" style="--p:#D93A68;--c:#FFC933" aria-hidden="true"><use href="#f"/></svg></div><div class="body"><h3>Rose Romance</h3><p>A dozen long-stem roses, wrapped with ribbon.</p><div class="row"><span>From RM 180</span><a href="#order" data-item="Rose Romance">Order this</a></div></div></article>
+      <article class="card"><div class="art" style="background:#D8F0E4"><svg viewBox="0 0 100 100" style="--p:#FFFFFF;--c:#FFC933" aria-hidden="true"><use href="#f"/></svg></div><div class="body"><h3>White Garden</h3><p>Lilies, white roses and eucalyptus, calm and clean.</p><div class="row"><span>From RM 150</span><a href="#order" data-item="White Garden">Order this</a></div></div></article>
+      <article class="card"><div class="art" style="background:#D9C8FF"><svg viewBox="0 0 100 100" style="--p:#7E5CE0;--c:#FFC933" aria-hidden="true"><use href="#f"/></svg></div><div class="body"><h3>Lavender Mix</h3><p>Seasonal purple blooms for birthdays and thank-yous.</p><div class="row"><span>From RM 130</span><a href="#order" data-item="Lavender Mix">Order this</a></div></div></article>
+      <article class="card"><div class="art" style="background:#FFD0AE"><svg viewBox="0 0 100 100" style="--p:#FF8A3D;--c:#2A1236" aria-hidden="true"><use href="#f"/></svg></div><div class="body"><h3>Graduation</h3><p>Bright, cheerful stems for a big achievement.</p><div class="row"><span>From RM 110</span><a href="#order" data-item="Graduation">Order this</a></div></div></article>
+      <article class="card"><div class="art" style="background:#FFD6E6"><svg viewBox="0 0 100 100" style="--p:#F2A7BF;--c:#FFC933" aria-hidden="true"><use href="#f"/></svg></div><div class="body"><h3>Flower Box</h3><p>Compact gift-box arrangement, easy to send anywhere.</p><div class="row"><span>From RM 140</span><a href="#order" data-item="Flower Box">Order this</a></div></div></article>
     </div>
-  </section>
+  </div></section>
 
-  <section class="about" id="about">
-    <div class="wrap">
-      <div class="panel" aria-hidden="true"><svg viewBox="0 0 100 100" style="--p:#FBFAF8;--c:#1F3A2E"><use href="#flower"/></svg></div>
-      <div>
-        <h2>A small studio that cares about every stem</h2>
-        <p class="lead">Sunshine VD Florist is a local flower shop. We buy fresh flowers every week and arrange each order by hand, so what you receive is made for you, not pulled from a shelf.</p>
-        <ul>
-          <li>Flowers sourced fresh and conditioned before arranging</li>
-          <li>Personal advice on colours, sizes and budget</li>
-          <li>Careful delivery, with photos on request</li>
-        </ul>
-      </div>
+  <section class="about" id="about"><div class="wrap">
+    <div class="panel" aria-hidden="true"><svg viewBox="0 0 100 100" style="--p:#FFFFFF;--c:#2A1236"><use href="#f"/></svg></div>
+    <div>
+      <h2>A small studio that cares about every stem</h2>
+      <p class="lead">Sunshine VD Florist is a local flower shop. We buy fresh flowers every week and arrange each order by hand, so what you receive is made for you, not pulled from a shelf.</p>
+      <ul>
+        <li>Flowers sourced fresh and conditioned before arranging</li>
+        <li>Personal advice on colours, sizes and budget</li>
+        <li>Careful delivery, with photos on request</li>
+      </ul>
     </div>
-  </section>
+  </div></section>
 
-  <section class="how" id="order">
-    <div class="wrap">
-      <h2>How to order</h2>
-      <ol class="steps" style="padding:0">
-        <li><h3>Choose or describe</h3><p>Pick a bouquet above, or tell us the occasion, colours and budget.</p></li>
-        <li><h3>Confirm the details</h3><p>We reply with a quote, delivery time and a photo reference if needed.</p></li>
-        <li><h3>We arrange and deliver</h3><p>Your flowers are made fresh and delivered, or ready for pickup.</p></li>
-      </ol>
+  <section class="contact" id="order"><div class="wrap">
+    <div class="info">
+      <h2>Place an order</h2>
+      <p>Send the form and your message opens in WhatsApp, ready to send.</p>
+      <p><b>WhatsApp:</b> <a href="https://wa.me/60126541705">+60 12-654 1705</a></p>
+      <p><b>Email:</b> <a href="mailto:kevinorder07@gmail.com">kevinorder07@gmail.com</a></p>
+      <p><b>Hours:</b> Mon to Sat, 9 am to 7 pm. Sun, 10 am to 4 pm.</p>
     </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div>
-        <h2>Place an order</h2>
-        <p class="lead">Send the form and your message opens in WhatsApp, ready to send. Or contact us directly.</p>
-        <div class="info">
-          <div><b>WhatsApp and phone</b><a href="https://wa.me/60126541705">+60 12-654 1705</a></div>
-          <div><b>Email</b><a href="kevinorder07@gmail.com">kevinorder07@gmail.com</a></div>
-          <div><b>Shop address</b><span>Add your street address here</span></div>
-          <div><b>Opening hours</b><span>Mon to Sat, 9 am to 7 pm<br>Sun, 10 am to 4 pm</span></div>
-        </div>
-      </div>
-      <form id="orderForm">
-        <div class="two">
-          <label>Your name<input name="name" required autocomplete="name"></label>
-          <label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label>
-        </div>
-        <div class="two">
-          <label>What do you need?
-            <select name="item" id="item">
-              <option>Sunny Day Bouquet</option><option>Rose Romance</option><option>White Garden</option>
-              <option>Lavender Mix</option><option>Graduation Bouquet</option><option>Flower Box</option>
-              <option>Wedding flowers</option><option>Event or corporate flowers</option><option>Custom arrangement</option>
-            </select>
-          </label>
-          <label>Date needed<input name="date" type="date" required></label>
-        </div>
-        <label>Delivery address, or write "pickup"<input name="address" required></label>
-        <label>Message for the card, colours or budget<textarea name="notes"></textarea></label>
-        <button class="btn btn-dark" type="submit">Send order on WhatsApp</button>
-        <p class="note">We confirm the final price and delivery time before you pay.</p>
-      </form>
-    </div>
-  </section>
+    <form id="orderForm">
+      <div class="two"><label>Your name<input name="name" required></label><label>Phone number<input name="phone" type="tel" required></label></div>
+      <div class="two"><label>What do you need?<select name="item" id="item"><option>Sunny Day</option><option>Rose Romance</option><option>White Garden</option><option>Lavender Mix</option><option>Graduation</option><option>Flower Box</option><option>Wedding flowers</option><option>Custom arrangement</option></select></label><label>Date needed<input name="date" type="date" required></label></div>
+      <label>Delivery address, or write “pickup”<input name="address" required></label>
+      <label>Card message, colours or budget<textarea name="notes"></textarea></label>
+      <button class="btn" type="submit">Send order on WhatsApp</button>
+    </form>
+  </div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>&copy; <span id="yr"></span> Sunshine VD Florist. All rights reserved.</span>
-    <span><a href="https://wa.me/60126541705">WhatsApp</a> &nbsp;|&nbsp; <a href="kevinorder07@gmail.com">Email</a></span>
-  </div>
-</footer>
+<footer>© <span id="yr"></span> Sunshine VD Florist. All rights reserved.</footer>
 
 <script>
-// Sunburst rays behind the hero flower
 (function(){
-  var g=document.querySelector('.sunburst g'),s='';
-  for(var i=0;i<36;i++){
-    var a=i*10*Math.PI/180,r1=62,r2=i%2?82:96;
-    s+='<line x1="'+(100+r1*Math.cos(a)).toFixed(1)+'" y1="'+(100+r1*Math.sin(a)).toFixed(1)+'" x2="'+(100+r2*Math.cos(a)).toFixed(1)+'" y2="'+(100+r2*Math.sin(a)).toFixed(1)+'"/>';
+  var c=document.getElementById('petals'),x=c.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2);
+  var cols=['#FFC933','#FF4F9A','#FF8A3D','#B28CFF','#FFFFFF','#5FE0C0'];
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var P=[],mx=-999,my=-999,t=0;
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  function make(burst){
+    return {x:burst?mx:Math.random()*W,y:burst?my:H+Math.random()*H*.3,s:burst?10+Math.random()*18:14+Math.random()*40,
+      vx:burst?(Math.random()-.5)*6:(Math.random()-.5)*.6,vy:burst?(Math.random()-.5)*6:-(.4+Math.random()*1.3),
+      r:Math.random()*6.28,vr:(Math.random()-.5)*.06,ph:Math.random()*6.28,col:cols[Math.random()*cols.length|0],life:burst?1:0}
   }
-  g.innerHTML=s;
+  function bloom(p){
+    x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.col;
+    for(var k=0;k<8;k++){x.rotate(Math.PI/4);x.beginPath();x.ellipse(0,-p.s*.55,p.s*.2,p.s*.45,0,0,6.283);x.fill()}
+    x.fillStyle='#2A1236';x.beginPath();x.arc(0,0,p.s*.16,0,6.283);x.fill();x.restore();
+  }
+  function step(){
+    t+=.016;x.clearRect(0,0,W,H);
+    for(var i=P.length-1;i>=0;i--){
+      var p=P[i],dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);
+      if(d<170&&d>1){var f=(170-d)/170*3;p.vx+=dx/d*f;p.vy+=dy/d*f}
+      p.vx*=.96;p.x+=p.vx+Math.sin(t*2+p.ph)*.8;
+      p.vy=p.vy*.97+(p.life?.04:-.02);p.y+=p.vy;p.r+=p.vr+p.vx*.01;
+      if(p.life){p.life-=.008;if(p.life<=0){P.splice(i,1);continue}}
+      else if(p.y<-80||p.x<-80||p.x>W+80||p.y>H+120){P[i]=make(false);P[i].y=H+60;continue}
+      x.globalAlpha=p.life?p.life:.88;bloom(p);
+    }
+    x.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(step);
+  }
+  size();addEventListener('resize',size);
+  for(var i=0;i<(innerWidth<700?28:55);i++){var p=make(false);p.y=Math.random()*H;P.push(p)}
+  if(!reduce){
+    var last=0;addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;var n=Date.now();if(n-last>220&&P.length<120){last=n;P.push(make(true))}});
+    addEventListener('pointerdown',function(){for(var i=0;i<6;i++)P.push(make(true))});
+    addEventListener('pointerleave',function(){mx=my=-999});
+  }
+  step();
 })();
 
-// Mobile menu
-var btn=document.querySelector('.menu-btn'),nav=document.getElementById('nav');
-btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
-nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');btn.setAttribute('aria-expanded',false)}});
-
-// "Order this" preselects the item
-document.querySelectorAll('.order').forEach(function(a){
+document.querySelectorAll('[data-item]').forEach(function(a){
   a.addEventListener('click',function(){document.getElementById('item').value=a.dataset.item});
 });
-
-// Form -> WhatsApp message (change the number below)
-var WHATSAPP_NUMBER='60126541705'; // country code + number, no + or spaces
 document.getElementById('orderForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  var f=new FormData(e.target);
-  var msg='Hello Sunshine VD Florist, I would like to order:\n'+
-    'Item: '+f.get('item')+'\nDate needed: '+f.get('date')+'\nName: '+f.get('name')+
-    '\nPhone: '+f.get('phone')+'\nDelivery: '+f.get('address')+'\nNotes: '+(f.get('notes')||'-');
-  window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  e.preventDefault();var f=new FormData(e.target);
+  var m='Hello Sunshine VD Florist, I would like to order:\nItem: '+f.get('item')+'\nDate needed: '+f.get('date')+'\nName: '+f.get('name')+'\nPhone: '+f.get('phone')+'\nDelivery: '+f.get('address')+'\nNotes: '+(f.get('notes')||'-');
+  window.open('https://wa.me/60126541705?text='+encodeURIComponent(m),'_blank','noopener');
 });
-
 document.getElementById('yr').textContent=new Date().getFullYear();
 </script>
 </body>
